@@ -504,11 +504,26 @@ class EventItem extends Component {
     const eventTitle = isInPopover ? `${start.format('HH:mm')} ${titleText}` : titleText;
     let startResizeDiv = <div />;
     if (startResizable(this.props))
-      startResizeDiv = <div className="event-resizer event-start-resizer" ref={ref => (this.startResizer = ref)} />;
+      startResizeDiv = (
+        <div
+          className="event-resizer event-start-resizer"
+          onMouseDown={e => {
+            e.stopPropagation();
+            this.initStartDrag(e);
+          }}
+        />
+      );
     let endResizeDiv = <div />;
     if (endResizable(this.props))
-      endResizeDiv = <div className="event-resizer event-end-resizer" ref={ref => (this.endResizer = ref)} />;
-
+      endResizeDiv = (
+        <div
+          className="event-resizer event-end-resizer"
+          onMouseDown={e => {
+            e.stopPropagation();
+            this.initEndDrag(e);
+          }}
+        />
+      );
     let eventItemTemplate = (
       <div
         className={`${roundCls} event-item`}
